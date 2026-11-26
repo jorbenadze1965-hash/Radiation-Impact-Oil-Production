@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Radiation Impact of Oil Production — Калькулятор радиационного воздействия нефтедобычи</title>
+<meta name="description" content="Научный калькулятор для оценки профессионального и экологического радиационного воздействия при нефтедобыче: гамма-доза, радон-222, NORM, экологический мониторинг.">
+<meta name="keywords" content="радиация, нефтедобыча, NORM, радон, гамма-доза, радиационная безопасность, калькулятор">
+<meta name="author" content="Mikheil Jorbenadze, PhD">
+<meta property="og:title" content="Radiation Impact of Oil Production — Scientific Calculator">
+<meta property="og:description" content="Оценка радиационного воздействия при нефтедобыче: профессиональные и экологические аспекты.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23ffea00' stroke='%23000000' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23000000'/%3E%3Cpath d='M32 32 L21 13 A22 22 0 0 1 43 13 Z' fill='%23000000'/%3E%3Cpath d='M32 32 L54 32 A22 22 0 0 1 43 51 Z' fill='%23000000'/%3E%3Cpath d='M32 32 L21 51 A22 22 0 0 1 10 32 Z' fill='%23000000'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23ffea00' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243a'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%23ffea00' stroke='%23000000' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23000000'/%3E%3Cpath d='M32 32 L22 15 A20 20 0 0 1 42 15 Z' fill='%23000000'/%3E%3Cpath d='M32 32 L52 32 A20 20 0 0 1 42 49 Z' fill='%23000000'/%3E%3Cpath d='M32 32 L22 49 A20 20 0 0 1 12 32 Z' fill='%23000000'/%3E%3Ccircle cx='32' cy='32' r='7.2' fill='none' stroke='%23ffea00' stroke-width='2.2'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Radiation Impact of Oil Production Calculator",
+  "description": "Научный калькулятор для оценки профессионального и экологического радиационного воздействия при нефтедобыче.",
+  "applicationCategory": "ScientificApplication",
+  "operatingSystem": "Any",
+  "author": {
+    "@type": "Person",
+    "name": "Mikheil Jorbenadze",
+    "identifier": "ORCID:0009-0004-3914-1959"
+  },
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+
+<style>
+:root {
+  --bg:#091827; --panel:#10243a; --panel2:#142d47;
+  --text:#e8f0f7; --muted:#a9bdcf; --accent:#43c6d9;
+  --line:#29445e; --green:#64d6a0; --orange:#ffbd69;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.5
+}
+header{
+  background:linear-gradient(120deg,#10243a,#17415d);
+  padding:28px 18px;text-align:center;border-bottom:2px solid var(--accent)
+}
+.title-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:12px;flex-wrap:wrap
+}
+.rad-icon{
+  width:38px;height:38px;flex-shrink:0;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,0.45))
+}
+header h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:1px}
+header p{color:#c1d6e6;margin:8px 0 0}
+main{max-width:1100px;margin:auto;padding:20px}
+.author{color:var(--accent);font-weight:bold;margin-top:12px}
+.section{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:20px;margin:18px 0
+}
+h2{font-size:19px;color:var(--accent);margin:0 0 14px}
+h3{font-size:15px;color:#d8e8f4;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input,select{
+  width:100%;padding:11px;background:#071522;color:white;
+  border:1px solid #385570;border-radius:7px;font-size:15px
+}
+input:focus,select:focus{outline:2px solid var(--accent)}
+input:invalid{border-color:#e06c6c}
+button{
+  border:0;border-radius:7px;padding:12px 18px;
+  font-weight:bold;cursor:pointer;font-size:14px;
+  transition:opacity .15s
+}
+button:hover{opacity:.88}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#06202c}
+.secondary{background:#29445e;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.results{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;margin-top:16px
+}
+.result{
+  background:var(--panel2);border:1px solid var(--line);
+  border-radius:9px;padding:15px
+}
+.result small{color:var(--muted);display:block}
+.result strong{display:block;font-size:25px;color:var(--green);margin-top:5px}
+.result .unit{font-size:12px;color:var(--muted)}
+.note{
+  background:#172f46;border-left:3px solid var(--orange);
+  padding:12px 14px;color:#d7e4ee;font-size:13px;margin-top:14px
+}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--accent)}
+.status{font-weight:bold;color:var(--orange)}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* Кнопка "наверх" */
+#toTop{
+  position:fixed;bottom:22px;right:22px;width:46px;height:46px;
+  border-radius:50%;background:var(--accent);color:#06202c;
+  font-size:20px;font-weight:bold;border:0;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  z-index:100
+}
+#toTop.show{opacity:1;visibility:visible}
+
+@media(max-width:600px){
+  main{padding:10px}.section{padding:15px}
+  .result strong{font-size:20px}
+}
+
+/* Печать */
+@media print{
+  header{background:#fff;color:#000;border-bottom:2px solid #000}
+  header h1,header p{color:#000}
+  body{background:#fff;color:#000}
+  .section{background:#fff;border:1px solid #999}
+  .result{background:#f4f4f4;border:1px solid #999}
+  .result strong{color:#000}
+  .note{background:#fff;border-left:3px solid #000;color:#000}
+  .actions,#toTop,button{display:none !important}
+  input{background:#fff;color:#000;border:1px solid #999}
+  footer{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-wrap">
+    <svg class="rad-icon" viewBox="0 0 64 64" aria-label="Символ радиационной опасности" role="img">
+      <circle cx="32" cy="32" r="29" fill="#ffea00" stroke="#000000" stroke-width="4"/>
+      <circle cx="32" cy="32" r="5" fill="#000000"/>
+      <path d="M32 32 L21 13 A22 22 0 0 1 43 13 Z" fill="#000000"/>
+      <path d="M32 32 L54 32 A22 22 0 0 1 43 51 Z" fill="#000000"/>
+      <path d="M32 32 L21 51 A22 22 0 0 1 10 32 Z" fill="#000000"/>
+      <circle cx="32" cy="32" r="8" fill="none" stroke="#ffea00" stroke-width="2.5"/>
+    </svg>
+    <h1>RADIATION IMPACT OF OIL PRODUCTION</h1>
+  </div>
+  <p>Occupational and Environmental Radiation Assessment</p>
+  <div class="author">SCIENTIFIC CALCULATOR · VERSION 1.0</div>
+  <p>Mikheil Jorbenadze, PhD | ORCID: 0009-0004-3914-1959</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>1. Occupational External Gamma Exposure</h2>
+<p style="color:var(--muted);font-size:13px">
+Estimate the external dose received by an oilfield worker from measured gamma dose rate.
+</p>
+<div class="grid">
+  <div>
+    <label for="gamma">Gamma dose rate (µSv/h)</label>
+    <input id="gamma" type="number" min="0" step="any" value="0.20">
+  </div>
+  <div>
+    <label for="hours">Working hours per day</label>
+    <input id="hours" type="number" min="0" max="24" step="any" value="8">
+  </div>
+  <div>
+    <label for="days">Working days per year</label>
+    <input id="days" type="number" min="0" max="366" step="any" value="220">
+  </div>
+  <div>
+    <label for="occupancy">Occupancy factor (0–1)</label>
+    <input id="occupancy" type="number" min="0" max="1" step="any" value="1">
+  </div>
+  <div>
+    <label for="years">Exposure period (years)</label>
+    <input id="years" type="number" min="0" step="any" value="10">
+  </div>
+</div>
+<div class="results">
+  <div class="result"><small>Annual external dose</small><strong id="annualGamma">—</strong><span class="unit">mSv/year</span></div>
+  <div class="result"><small>Cumulative external dose</small><strong id="totalGamma">—</strong><span class="unit">mSv</span></div>
+</div>
+<hr>
+<h2>2. Radon-222 Inhalation Exposure</h2>
+<p style="color:var(--muted);font-size:13px">
+A screening estimate based on measured radon concentration and occupancy.
+</p>
+<div class="grid">
+  <div>
+    <label for="radon">Radon concentration (Bq/m³)</label>
+    <input id="radon" type="number" min="0" step="any" value="100">
+  </div>
+  <div>
+    <label for="radonHours">Time indoors / in work area (hours/day)</label>
+    <input id="radonHours" type="number" min="0" max="24" step="any" value="8">
+  </div>
+  <div>
+    <label for="radonDays">Exposure days per year</label>
+    <input id="radonDays" type="number" min="0" max="366" step="any" value="220">
+  </div>
+  <div>
+    <label for="radonCoeff">Radon dose coefficient (nSv per Bq·h/m³)</label>
+    <input id="radonCoeff" type="number" min="0" step="any" value="9">
+  </div>
+</div>
+<div class="results">
+  <div class="result"><small>Annual radon exposure</small><strong id="radonExposure">—</strong><span class="unit">Bq·h/m³</span></div>
+  <div class="result"><small>Estimated annual radon dose</small><strong id="radonDose">—</strong><span class="unit">mSv/year</span></div>
+  <div class="result"><small>Cumulative radon dose</small><strong id="radonTotal">—</strong><span class="unit">mSv</span></div>
+</div>
+<div class="note">
+The default coefficient is a simplified screening assumption. Actual radon dose assessment depends on the equilibrium factor, aerosol conditions, exposure conditions and the dose-coefficient framework selected. Verify the coefficient and method against the applicable national standard before regulatory use.
+</div>
+<hr>
+<h2>3. Combined Occupational Dose Estimate</h2>
+<div class="results">
+  <div class="result"><small>Combined annual estimate</small><strong id="combinedAnnual">—</strong><span class="unit">mSv/year</span></div>
+  <div class="result"><small>Combined cumulative estimate</small><strong id="combinedTotal">—</strong><span class="unit">mSv</span></div>
+  <div class="result"><small>Screening indication</small><strong id="screeningStatus" style="font-size:17px">—</strong><span class="unit">Not a compliance decision</span></div>
+</div>
+<div class="note">
+This combined value is a simplified estimate. It is not a substitute for personal dosimetry, workplace monitoring, or a formal occupational dose record. The 20 mSv/year value is shown only as an international occupational protection reference commonly used for planned exposure situations; national rules and averaging periods must be checked.
+</div>
+<hr>
+<h2>4. Environmental Monitoring — Oilfield</h2>
+<p style="color:var(--muted);font-size:13px">
+Record environmental measurements around production facilities. These are screening indicators, not direct public-dose calculations.
+</p>
+<div class="grid">
+  <div>
+    <label for="envGamma">Boundary gamma dose rate (µSv/h)</label>
+    <input id="envGamma" type="number" min="0" step="any" value="0.15">
+  </div>
+  <div>
+    <label for="soilRa">Soil Ra-226 activity (Bq/kg)</label>
+    <input id="soilRa" type="number" min="0" step="any" value="35">
+  </div>
+  <div>
+    <label for="soilTh">Soil Th-232 activity (Bq/kg)</label>
+    <input id="soilTh" type="number" min="0" step="any" value="30">
+  </div>
+  <div>
+    <label for="soilK">Soil K-40 activity (Bq/kg)</label>
+    <input id="soilK" type="number" min="0" step="any" value="400">
+  </div>
+  <div>
+    <label for="waterRa">Water Ra-226 activity (Bq/L)</label>
+    <input id="waterRa" type="number" min="0" step="any" value="0.01">
+  </div>
+  <div>
+    <label for="waterRa228">Water Ra-228 activity (Bq/L)</label>
+    <input id="waterRa228" type="number" min="0" step="any" value="0.01">
+  </div>
+</div>
+<div class="results">
+  <div class="result"><small>Environmental gamma measurement</small><strong id="envGammaResult">—</strong><span class="unit">µSv/h</span></div>
+  <div class="result"><small>Total measured Ra-226 in water</small><strong id="waterResult">—</strong><span class="unit">Bq/L</span></div>
+  <div class="result"><small>Soil activity data</small><strong id="soilResult">—</strong><span class="unit">Recorded</span></div>
+</div>
+<div class="note">
+Environmental results must be compared with local background measurements, reference sites, applicable discharge limits and environmental regulations. Do not interpret these values as safe/unsafe thresholds without the relevant local standard and exposure pathway assessment.
+</div>
+<hr>
+<h2>5. NORM Material Activity Inventory</h2>
+<p style="color:var(--muted);font-size:13px">
+Estimate the total activity contained in an oilfield material sample.
+</p>
+<div class="grid">
+  <div>
+    <label for="normActivity">Specific activity (Bq/kg)</label>
+    <input id="normActivity" type="number" min="0" step="any" value="500">
+  </div>
+  <div>
+    <label for="normMass">Material mass (kg)</label>
+    <input id="normMass" type="number" min="0" step="any" value="100">
+  </div>
+</div>
+<div class="results">
+  <div class="result"><small>Total material activity</small><strong id="normTotal">—</strong><span class="unit">Bq</span></div>
+</div>
+<div class="note">
+Use radionuclide-specific laboratory results. Oilfield scale, sludge, produced water, crude oil and reservoir rock are different matrices and should be sampled and interpreted separately.
+</div>
+
+<div class="section" style="background:#0b1c2b;margin-top:20px">
+<h2>6. Calculation Report</h2>
+<div id="report" style="color:var(--muted);font-size:13px">
+Enter measurement data to generate a report.
+</div>
+<div class="actions">
+  <button class="primary" onclick="calculate()">CALCULATE</button>
+  <button class="secondary" onclick="downloadCSV()">EXPORT CSV</button>
+  <button class="secondary" onclick="copyReport()">COPY REPORT</button>
+  <button class="secondary" onclick="window.print()">PRINT REPORT</button>
+  <button class="secondary" onclick="resetData()">RESET</button>
+</div>
+</div>
+
+<div class="note">
+<strong>Scientific disclaimer:</strong> This calculator is an educational and preliminary assessment tool. It does not establish regulatory compliance, diagnose health effects, or replace a qualified radiation protection assessment. Use calibrated instruments, representative sampling, quality assurance and applicable national regulations.
+</div>
+</section>
+</main>
+
+<button id="toTop" aria-label="Наверх" title="Наверх">↑</button>
+
+<footer>
+RADIATION IMPACT OF OIL PRODUCTION · SCIENTIFIC CALCULATOR V1.0<br>
+Mikheil Jorbenadze, PhD · ORCID 0009-0004-3914-1959
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => {
+  const v = Number($(id).value);
+  return Number.isFinite(v) ? v : 0;
+};
+const fmt = (v, digits=4) =>
+  Number(v).toLocaleString("en-US",{maximumFractionDigits:digits});
+
+let latest = {};
+
+function calculate(){
+  const gamma=num("gamma");
+  const hours=num("hours");
+  const days=num("days");
+  const occupancy=num("occupancy");
+  const years=num("years");
+
+  const annualGamma=gamma*hours*days*occupancy/1000;
+  const totalGamma=annualGamma*years;
+
+  const radon=num("radon");
+  const radonHours=num("radonHours");
+  const radonDays=num("radonDays");
+  const coeff=num("radonCoeff");
+
+  const radonExposure=radon*radonHours*radonDays;
+  const radonDose=radonExposure*coeff/1000000;
+  const radonTotal=radonDose*years;
+
+  const combinedAnnual=annualGamma+radonDose;
+  const combinedTotal=totalGamma+radonTotal;
+
+  $("annualGamma").textContent=fmt(annualGamma);
+  $("totalGamma").textContent=fmt(totalGamma);
+  $("radonExposure").textContent=fmt(radonExposure,0);
+  $("radonDose").textContent=fmt(radonDose);
+  $("radonTotal").textContent=fmt(radonTotal);
+  $("combinedAnnual").textContent=fmt(combinedAnnual);
+  $("combinedTotal").textContent=fmt(combinedTotal);
+
+  let status="Below reference";
+  if(combinedAnnual>=20) status="At / above 20 mSv";
+  else if(combinedAnnual>=10) status="Elevated screening value";
+  $("screeningStatus").textContent=status;
+
+  const envGamma=num("envGamma");
+  const soilRa=num("soilRa");
+  const soilTh=num("soilTh");
+  const soilK=num("soilK");
+  const waterRa=num("waterRa");
+  const waterRa228=num("waterRa228");
+  const waterTotal=waterRa+waterRa228;
+
+  $("envGammaResult").textContent=fmt(envGamma);
+  $("waterResult").textContent=fmt(waterTotal);
+  $("soilResult").textContent="Recorded";
+
+  const normActivity=num("normActivity");
+  const normMass=num("normMass");
+  const normTotal=normActivity*normMass;
+  $("normTotal").textContent=fmt(normTotal,2);
+
+  latest={
+    gamma,hours,days,occupancy,years,annualGamma,totalGamma,
+    radon,radonHours,radonDays,coeff,radonExposure,radonDose,radonTotal,
+    combinedAnnual,combinedTotal,status,envGamma,soilRa,soilTh,soilK,
+    waterRa,waterRa228,waterTotal,normActivity,normMass,normTotal
+  };
+
+  $("report").innerHTML=`
+    <strong>Occupational assessment</strong><br>
+    Annual external dose: ${fmt(annualGamma)} mSv/year<br>
+    Annual estimated radon dose: ${fmt(radonDose)} mSv/year<br>
+    Combined annual estimate: ${fmt(combinedAnnual)} mSv/year<br>
+    Cumulative estimate over ${fmt(years,2)} years: ${fmt(combinedTotal)} mSv<br><br>
+    <strong>Environmental measurements</strong><br>
+    Boundary gamma: ${fmt(envGamma)} µSv/h<br>
+    Soil Ra-226: ${fmt(soilRa)} Bq/kg; Th-232: ${fmt(soilTh)} Bq/kg; K-40: ${fmt(soilK)} Bq/kg<br>
+    Water Ra-226 + Ra-228: ${fmt(waterTotal)} Bq/L<br><br>
+    <strong>NORM inventory</strong><br>
+    Total activity: ${fmt(normTotal,2)} Bq<br><br>
+    <span class="status">Screening status: ${status}</span><br>
+    <small>Generated from the entered values. Not a regulatory compliance certificate.</small>
+  `;
+}
+
+function downloadCSV(){
+  calculate();
+  const rows=[
+    ["Parameter","Value","Unit"],
+    ["Annual external dose",latest.annualGamma,"mSv/year"],
+    ["Cumulative external dose",latest.totalGamma,"mSv"],
+    ["Radon concentration",latest.radon,"Bq/m3"],
+    ["Annual radon exposure",latest.radonExposure,"Bq h/m3"],
+    ["Annual estimated radon dose",latest.radonDose,"mSv/year"],
+    ["Combined annual dose estimate",latest.combinedAnnual,"mSv/year"],
+    ["Combined cumulative dose estimate",latest.combinedTotal,"mSv"],
+    ["Boundary gamma",latest.envGamma,"uSv/h"],
+    ["Soil Ra-226",latest.soilRa,"Bq/kg"],
+    ["Soil Th-232",latest.soilTh,"Bq/kg"],
+    ["Soil K-40",latest.soilK,"Bq/kg"],
+    ["Water Ra-226",latest.waterRa,"Bq/L"],
+    ["Water Ra-228",latest.waterRa228,"Bq/L"],
+    ["NORM specific activity",latest.normActivity,"Bq/kg"],
+    ["NORM material mass",latest.normMass,"kg"],
+    ["NORM total activity",latest.normTotal,"Bq"]
+  ];
+  const csv=rows.map(r=>r.join(",")).join("\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="oilfield-radiation-assessment.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function copyReport(){
+  calculate();
+  const text = $("report").innerText;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>{
+      alert("Отчёт скопирован в буфер обмена.");
+    }).catch(()=>fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); alert("Отчёт скопирован."); }
+  catch(e){ alert("Не удалось скопировать. Выделите текст вручную."); }
+  document.body.removeChild(ta);
+}
+
+function resetData(){
+  if(!confirm("Reset all calculator values?")) return;
+  document.querySelectorAll("input").forEach(i=>i.value="0");
+  calculate();
+}
+
+document.querySelectorAll("input").forEach(i=>{
+  i.addEventListener("input",calculate);
+});
+calculate();
+
+/* Кнопка наверх */
+const toTop = $("toTop");
+window.addEventListener("scroll", ()=>{
+  if(window.scrollY > 400) toTop.classList.add("show");
+  else toTop.classList.remove("show");
+});
+toTop.addEventListener("click", ()=>{
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
